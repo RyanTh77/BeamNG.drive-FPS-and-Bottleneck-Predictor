@@ -1,30 +1,72 @@
 {
   "lastUpdated": "2026-12-15",
   "cpus": {
-    "Ryzen 7 7800X3D": { "price": 632.50, "store": "ExtremePC" },
-    "Ryzen 7 7700X3D": { "price": 659.00, "store": "PB Tech" },
-    "Ryzen 7 9800X3D": { "price": 895.85, "store": "PB Tech" },
-    "Ryzen 7 9850X3D": { "price": 918.85, "store": "PB Tech" },
-    "Ryzen 9 9950X3D2": { "price": 1815.85, "store": "PB Tech" },
-    "Ryzen 9 9950X3D": { "price": 1378.85, "store": "PB Tech" },
-    "Ryzen 5 7500F": { "price": 304.75, "store": "PB Tech" },
-    "Ryzen 5 7500X3D": { "price": 516.35, "store": "PB Tech" },
-    "Ryzen 5 7600X": { "price": 458.85, "store": "PB Tech" },
-    "Ryzen 5 9600X": { "price": 401.35, "store": "PB Tech" },
-    "Ryzen 7 9700X": { "price": 665.85, "store": "PB Tech" },
-    "Ryzen 7 5800X3D": { "price": 699.00, "store": "PB Tech" },
-    "Ryzen 5 5600": { "price": 263.35, "store": "PB Tech" },
-    "Ryzen 5 5500": { "price": 166.75, "store": "PB Tech" }
+    "Ryzen 7 7800X3D": {
+      "price": 632.5,
+      "store": "ExtremePC"
+    },
+    "Ryzen 7 7700X3D": {
+      "price": 659,
+      "store": "PB Tech"
+    },
+    "Ryzen 7 9800X3D": {
+      "price": 895.85,
+      "store": "PB Tech"
+    },
+    "Ryzen 7 9850X3D": {
+      "price": 918.85,
+      "store": "PB Tech"
+    },
+    "Ryzen 9 9950X3D2": {
+      "price": 1815.85,
+      "store": "PB Tech"
+    },
+    "Ryzen 9 9950X3D": {
+      "price": 1378.85,
+      "store": "PB Tech"
+    },
+    "Ryzen 5 7500F": {
+      "price": 304.75,
+      "store": "PB Tech"
+    },
+    "Ryzen 5 7500X3D": {
+      "price": 516.35,
+      "store": "PB Tech"
+    },
+    "Ryzen 5 7600X": {
+      "price": 458.85,
+      "store": "PB Tech"
+    },
+    "Ryzen 5 9600X": {
+      "price": 401.35,
+      "store": "PB Tech"
+    },
+    "Ryzen 7 9700X": {
+      "price": 665.85,
+      "store": "PB Tech"
+    },
+    "Ryzen 7 5800X3D": {
+      "price": 699,
+      "store": "PB Tech"
+    },
+    "Ryzen 5 5600": {
+      "price": 263.35,
+      "store": "PB Tech"
+    },
+    "Ryzen 5 5500": {
+      "price": 166.75,
+      "store": "PB Tech"
+    }
   },
   "gpus": {
-    "b580": 861.92,
     "5050": 665.85,
     "5060": 861.35,
+    "5070": 1838.85,
+    "5080": 3793.85,
+    "5090": 16443.85,
+    "b580": 861.92,
     "5060ti16": 1263.85,
     "9060xt16": 1148.85,
-    "5070": 1838.85,
-    "9070xt": 1723.85,
-    "5080": 3793.85,
-    "5090": 16443.85
+    "9070xt": 1723.85
   }
 }
