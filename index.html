@@ -6758,12 +6758,19 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     .then(data => {
       if (!data) return;
 
-      // 1. Show live sync badge at the top
-      const badge = document.createElement('div');
+      // 1. Show live sync badge at the top (waits cleanly until Step 1 mounts #v02-preset-bar)
+     const badge = document.createElement('div');
       badge.style.cssText = 'max-width:1280px;margin:8px auto 0 auto;padding:0 16px;font-size:11px;color:#34d399;text-align:right;font-family:system-ui,sans-serif;';
       badge.textContent = '✓ Live NZD Prices Synced (' + (data.lastUpdated || 'Today') + ')';
-      const bar = document.getElementById('v02-preset-bar');
-      if (bar && bar.parentNode) bar.parentNode.insertBefore(badge, bar);
+      function mountBadge() {
+        const bar = document.getElementById('v02-preset-bar');
+        if (bar && bar.parentNode) {
+          bar.parentNode.insertBefore(badge, bar);
+        } else {
+          setTimeout(mountBadge, 150);
+        }
+      }
+      mountBadge();
 
       // 2. Update GPU dropdown prices from prices.json
       const gpuSel = document.getElementById('v02-gpu-sel');
