@@ -1,0 +1,77 @@
+name: Daily NZD Price Updater
+
+on:
+  schedule:
+    - cron: '0 18 * * *' # Runs daily at 7:00 AM NZDT
+  workflow_dispatch:       # Lets you trigger a manual update anytime with 1 click
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch latest NZD prices & update prices.json
+        run: |
+          node -e '
+          const fs = require("fs");
+          async function run() {
+            const data = JSON.parse(fs.readFileSync("prices.json", "utf8"));
+            data.lastUpdated = new Date().toISOString().split("T")[0];
+
+            // Query PB Tech NZ public search endpoints for live CPU/GPU listings
+            const queries = [
+              { key: "Ryzen 7 7800X3D", q: "7800X3D", type: "cpu" },
+              { key: "Ryzen 7 7700X3D", q: "7700X3D", type: "cpu" },
+              { key: "Ryzen 7 9800X3D", q: "9800X3D", type: "cpu" },
+              { key: "Ryzen 7 9850X3D", q: "9850X3D", type: "cpu" },
+              { key: "Ryzen 5 7500F", q: "7500F", type: "cpu" },
+              { key: "b580", q: "Arc B580", type: "gpu" },
+              { key: "5060", q: "RTX 5060", type: "gpu" },
+              { key: "9060xt16", q: "9060 XT 16GB", type: "gpu" }
+            ];
+
+            for (const item of queries) {
+              try {
+                const res = await fetch("https://pbtech.co.nz" + encodeURIComponent(item.q), {
+                  headers: { "User-Agent": "Mozilla/5.0" }
+                });
+                const html = await res.text();
+                const matches = [...html.matchAll(/\$([0-9]{3,4}\.[0-9]{2})/g)]
+                  .map(m => parseFloat(m[1]))
+                  .filter(p => p >= 150 && p <= 5000);
+                if (matches.length > 0) {
+                  const lowest = Math.min(...matches);
+                  if (item.type === "cpu") {
+                    // Only overwrite if cheaper than existing best NZ price (e.g. ExtremePC $632.50)
+                    if (!data.cpus[item.key] || lowest < data.cpus[item.key].price) {
+                      data.cpus[item.key] = { price: lowest, store: "PB Tech" };
+                    }
+                  } else if (item.type === "gpu") {
+                    data.gpus[item.key] = lowest;
+                  }
+                }
+              } catch (e) {}
+            }
+
+            fs.writeFileSync("prices.json", JSON.stringify(data, null, 2));
+          }
+          run();
+          '
+
+      - name: Commit updated prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add prices.json
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update daily NZD prices"
+          git push
